@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>AZIM LUCK PRO — Trading Dashboard</title>
+<style>
+:root{--bg:#080b12;--panel:#111827;--panel2:#172235;--gold:#f5c542;--muted:#9aa8bc;--green:#2dd4a3;--red:#ff6b75;--line:#263247}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#263047 0,#080b12 42%);color:#f7f8fb;font:15px system-ui,Segoe UI,Arial;min-height:100vh}
+body:before{content:"$   $   $   $   $   $   $";position:fixed;inset:0;pointer-events:none;opacity:.035;color:#f5c542;font-size:clamp(60px,10vw,130px);font-weight:900;line-height:1.8;word-spacing:25px;transform:rotate(-18deg);z-index:-1}
+.wrap{max-width:1160px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;gap:10px;align-items:center}.logo{width:45px;height:45px;border-radius:14px;background:linear-gradient(145deg,#ffe38b,#b88618);color:#10131b;display:grid;place-items:center;font-size:25px;box-shadow:0 0 28px #f5c54240}.brand h1{font-size:19px;margin:0;letter-spacing:1.3px}.brand small{color:var(--muted)}button,a.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:750;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}.gold{background:linear-gradient(135deg,#ffe38b,#d6a52b);color:#111}.ghost{background:#1c293c;color:#e8edf6;border:1px solid var(--line)}.danger{background:#48202b;color:#ffdce0;border:1px solid #873746}.status{font-size:12px;color:var(--green);border:1px solid #1b765d;border-radius:30px;padding:7px 10px}.hero{margin:22px 0;padding:25px;border:1px solid #594b27;border-radius:20px;background:linear-gradient(115deg,#171d2bdf,#302714cc),repeating-linear-gradient(45deg,#ffffff05 0 2px,transparent 2px 8px);position:relative;overflow:hidden}.hero:after{content:"$";position:absolute;right:22px;top:-35px;font-size:190px;font-weight:900;color:#f5c54212}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px}.hero h2{font-size:clamp(26px,5vw,42px);margin:7px 0}.hero p{color:#c3ccda;max-width:660px;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:linear-gradient(145deg,#151f30,#0f1724);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.metric{color:var(--muted);font-size:12px}.value{font-size:23px;font-weight:800;margin-top:5px}.section{margin:20px 0}.section h3{margin:0 0 12px;font-size:17px}.two{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted)}.tag{font-size:11px;border-radius:30px;padding:5px 8px;background:#243249;color:#dce6f5}.field{width:100%;background:#0b1220;border:1px solid #31415a;color:white;padding:11px;border-radius:10px;margin:6px 0 12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.market{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.market:last-child{border:0}.pill{font-size:11px;padding:5px 8px;border-radius:20px;background:#263247;color:#cbd5e1}.log{background:#090f19;border:1px solid var(--line);border-radius:12px;padding:12px;max-height:190px;overflow:auto;font:12px ui-monospace,monospace;color:#b9c7d9}.log div{padding:4px 0;border-bottom:1px solid #182235}.notice{font-size:12px;color:#f6d98b;background:#342a16;border:1px solid #6b5425;border-radius:12px;padding:12px;line-height:1.5}.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 5px}.hidden{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.wrap{padding:13px}.hero{padding:20px}.value{font-size:20px}}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo" aria-label="brain logo">🧠</div><div><h1>AZIM LUCK PRO</h1><small>Smart tools. Clear records. Risk first.</small></div></div>
+ <div class="actions"><span class="status">● DEMO PREVIEW</span><a class="btn gold" href="https://deriv.com/" target="_blank" rel="noopener">Open Deriv ↗</a></div>
+</header>
+<section class="hero">
+ <div class="eyebrow">INTELLIGENT TRADING WORKSPACE</div><h2>Trade with discipline.</h2>
+ <p>Manual execution, market scanning, automation controls and transparent trade logs — designed around trader consent and risk limits.</p>
+ <div class="actions"><button class="gold" onclick="document.querySelector('#manual').scrollIntoView({behavior:'smooth'})">Manual trading</button><button class="ghost" onclick="document.querySelector('#scanner').scrollIntoView({behavior:'smooth'})">Open scanner</button></div>
+</section>
+<div class="grid">
+ <div class="card"><div class="metric">Account mode</div><div class="value" id="acct">Not connected</div><span class="tag">Demo preview only</span></div>
+ <div class="card"><div class="metric">Available balance</div><div class="value">— USD</div><span class="tag">Connect Deriv to load</span></div>
+ <div class="card"><div class="metric">Open positions</div><div class="value">—</div><span class="tag">Live data not connected</span></div>
+ <div class="card"><div class="metric">Today's P/L</div><div class="value">— USD</div><span class="tag">No trades executed</span></div>
+</div>
+<section class="section two">
+ <div class="card" id="scanner">
+  <div class="row"><h3>Market scanner</h3><span class="tag">Scanner preview</span></div>
+  <p class="muted">In the connected version, markets and symbols will be loaded from Deriv's active-symbol feed. This preview does not generate live signals.</p>
+  <div id="markets">
+   <div class="market"><b>Volatility Indices</b><span class="pill">Awaiting live feed</span></div>
+   <div class="market"><b>Crash / Boom</b><span class="pill">Awaiting live feed</span></div>
+   <div class="market"><b>Step Index</b><span class="pill">Awaiting live feed</span></div>
+   <div class="market"><b>Range Break</b><span class="pill">Awaiting live feed</span></div>
+   <div class="market"><b>Jump Indices</b><span class="pill">Awaiting live feed</span></div>
+  </div>
+  <button class="ghost" onclick="log('Scanner requested. Live Deriv feed is not connected in this preview.')">Scan markets</button>
+ </div>
+ <div class="card" id="manual">
+  <div class="row"><h3>Manual trading</h3><span class="tag">Disabled until connected</span></div>
+  <label class="muted" for="symbol">Market</label><select id="symbol" class="field"><option>Choose live symbol after connection</option></select>
+  <label class="muted" for="stake">Stake (USD)</label><input id="stake" class="field" type="number" min="0.35" step="0.01" placeholder="Enter stake">
+  <label class="muted" for="contract">Contract type</label><select id="contract" class="field"><option>Choose contract after symbol feed</option><option>Rise / Fall</option><option>Even / Odd</option><option>Over / Under</option></select>
+  <button class="gold" onclick="log('Trade blocked: connect and authorize a Deriv demo account first.')">Review trade</button>
+  <p class="muted" style="font-size:11px">No order is sent from this preview.</p>
+ </div>
+</section>
+<section class="section two">
+ <div class="card">
+  <div class="row"><h3>AZIM BOT</h3><span class="tag">OFF</span></div>
+  <p class="muted">Automated strategy controls will require explicit opt-in, a tested strategy and user-defined limits.</p>
+  <label class="muted">Daily loss limit (USD)</label><input id="loss" class="field" type="number" min="1" placeholder="Set maximum daily loss">
+  <label class="muted">Maximum stake per trade (USD)</label><input id="maxstake" class="field" type="number" min="0.35" placeholder="Set maximum stake">
+  <div class="actions"><button class="ghost" onclick="log('Bot start blocked: no live connection; risk settings are not yet enforced.')">Start bot</button><button class="danger" onclick="log('Emergency stop selected. No live bot is running in this preview.')">Emergency stop</button></div>
+ </div>
+ <div class="card">
+  <h3>Bulk trading</h3><p class="muted">Two separate workflows will be supported:</p>
+  <div class="market"><b>Multiple orders</b><span class="pill">One account</span></div>
+  <div class="market"><b>Authorized copy execution</b><span class="pill">Multiple accounts</span></div>
+  <div class="notice">Every connected trader must authorize their own account. Copy execution must show the trade details and each account's result independently.</div>
+ </div>
+</section>
+<section class="section two">
+ <div class="card"><h3>Brain log / activity</h3><div class="log" id="log"><div>[SYSTEM] AZIM LUCK PRO preview initialized.</div><div>[SECURITY] No Deriv credentials requested or stored.</div><div>[STATUS] Live market data and trading execution are not connected.</div></div></div>
+ <div class="card"><h3>Trading motivation</h3><p style="font-size:19px;font-weight:750;color:var(--gold)">“Protect your capital. Respect your plan. Let discipline lead.”</p><p class="muted">A good trading system measures risk as carefully as it measures opportunity.</p><div class="notice">Trading involves risk. Losses are possible. No strategy can promise profit.</div></div>
+</section>
+<div class="footer">AZIM LUCK PRO • Independent interface concept • Not affiliated with Deriv<br>Real-money trading remains disabled until OAuth, API permissions, security review and testing are complete.</div>
+</div>
+<script>
+function log(msg){const el=document.getElementById('log');const d=document.createElement('div');d.textContent='['+new Date().toLocaleTimeString()+'] '+msg;el.prepend(d)}
+// Brief startup animation/log, with no network or account access.
+setTimeout(()=>log('Brain system ready. Waiting for secure Deriv app registration.'),650);
+</script></body></html>
